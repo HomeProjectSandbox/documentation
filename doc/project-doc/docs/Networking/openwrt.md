@@ -1,0 +1,28 @@
+# Openwrt setup with raspberry pi3
+
+# Hardware:
+- rasberry pi 3 model b+
+  - RAM: 1GB
+  - Broadcom BCM2837B0, Cortex-A53 (ARMv8) 64-bit SoC @ 1.4GHz
+  - 2.4GHz and 5GHz IEEE 802.11.b/g/n/ac wireless LAN
+  - Gigabit Ethernet over USB 2.0 (maximum throughput 300 Mbps)
+
+Install openwrt to raspberry pi 3
+- https://openwrt.org/toh/raspberry_pi_foundation/raspberry_pi
+- raspberry pi 3 B+ factory image
+- flash it to sdcard (raspberry pi imager - use custom)
+
+connect with ethernet -> 192.168.1.1 (default)
+
+```
+ssh root@192.168.1.1
+passwd
+
+cd /etc/config
+cp firewall firewall.bk     #backup
+cp network network.bk     #backup
+cp wireless wireless.bk     #backup
+
+#change ip address in the network file example: 10.71.71.1
+# +add option force_link '1'
+```
