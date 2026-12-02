@@ -20,7 +20,20 @@ sidebar_position: 1
 ## plan
 ![Plan](../../static/img/networkdiagram.svg)
 
-Install openwrt to raspberry pi 3
+OpenWrt Zones
+wlan0 - wan - DHCP from telekom
+eth0 - lan (trusted) - <subnet0>
+wlan1 - iot (untrusted) - <subnet1>
+
+Firewall Rules
+IOT -> internet (allow)
+IoT → Server (eth0) (block)
+Server → IoT (allow)
+Server → Internet (allow)
+(Internet -> IOT blocked by design)
+
+
+## Install openwrt to raspberry pi 3
 - https://openwrt.org/toh/raspberry_pi_foundation/raspberry_pi
 - raspberry pi 3 B+ factory image
 - flash it to sdcard (raspberry pi imager - use custom)
