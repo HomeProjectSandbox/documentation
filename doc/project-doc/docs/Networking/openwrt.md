@@ -1,11 +1,24 @@
+---
+sidebar_position: 1
+---
+
 # Openwrt setup with raspberry pi3
 
-# Hardware:
+## Hardware:
 - rasberry pi 3 model b+
   - RAM: 1GB
   - Broadcom BCM2837B0, Cortex-A53 (ARMv8) 64-bit SoC @ 1.4GHz
   - 2.4GHz and 5GHz IEEE 802.11.b/g/n/ac wireless LAN
   - Gigabit Ethernet over USB 2.0 (maximum throughput 300 Mbps)
+- ASUS USB-N10 NANO B1/EU
+  - 150 Mbps
+  - 802.11b/g/n (standard)
+  - WEP, WPA and WPA2
+  - plug-and-play
+- switch
+
+## plan
+![Plan](../../static/img/networkdiagram.svg)
 
 Install openwrt to raspberry pi 3
 - https://openwrt.org/toh/raspberry_pi_foundation/raspberry_pi
