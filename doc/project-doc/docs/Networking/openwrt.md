@@ -10,11 +10,8 @@ sidebar_position: 1
   - Broadcom BCM2837B0, Cortex-A53 (ARMv8) 64-bit SoC @ 1.4GHz
   - 2.4GHz and 5GHz IEEE 802.11.b/g/n/ac wireless LAN
   - Gigabit Ethernet over USB 2.0 (maximum throughput 300 Mbps)
-- ASUS USB-N10 NANO B1/EU
-  - 150 Mbps
-  - 802.11b/g/n (standard)
-  - WEP, WPA and WPA2
-  - plug-and-play
+  - pi internal wifi will be used for iot network
+- TL-WN725N (wlan1, WAN client) ← gets known static IP (connects to main network)
 - switch
 
 ## plan
