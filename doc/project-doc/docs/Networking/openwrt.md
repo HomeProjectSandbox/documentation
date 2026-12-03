@@ -18,9 +18,9 @@ sidebar_position: 1
 ![Plan](../../static/img/networkdiagram.svg)
 
 OpenWrt Zones
-wlan0 - wan - DHCP from telekom
-eth0 - lan (trusted) - <subnet0>
-wlan1 - iot (untrusted) - <subnet1>
+wlan0 - wan - DHCP from telekom (usb Mode: client)
+eth0 - lan (trusted) - subnet0
+wlan1 - iot (untrusted) - subnet1 (builtin, mode AP)
 
 Firewall Rules
 IOT -> internet (allow)
