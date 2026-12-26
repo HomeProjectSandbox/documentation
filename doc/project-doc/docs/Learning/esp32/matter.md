@@ -45,6 +45,8 @@ platform = espressif32
 board = esp32-c3-devkitm-1
 framework = arduino
 board_build.partitions = matter.csv
+build_flags = -DARDUINO_USB_CDC_ON_BOOT=1
+monitor_speed = 115200
 ```
 
 ```
