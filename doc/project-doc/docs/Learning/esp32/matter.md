@@ -118,8 +118,18 @@ static void reportPairingStatus() {
   wasCommissioned = commissioned;
   printMatterEndpoints();
   if (commissioned) {
+    const bool connected = Matter.isDeviceConnected();
     Serial.printf("[matter] commissioned=Y connected=%s controller=%s\r\n",
-                  Matter.isDeviceConnected() ? "Y" : "N", Matter.isOnline() ? "Y" : "N");
+                  connected ? "Y" : "N", Matter.isOnline() ? "Y" : "N");
+    if (!connected) {
+      wifi_config_t config{};
+      const esp_err_t result = esp_wifi_get_config(WIFI_IF_STA, &config);
+      if (result == ESP_OK) {
+        Serial.printf("[wifi] configured SSID=\"%.32s\"\r\n", reinterpret_cast<const char *>(config.sta.ssid));
+      } else {
+        Serial.printf("[wifi] cannot read station config: %s\r\n", esp_err_to_name(result));
+      }
+    }
   } else {
     Serial.println("[matter] commissioned=N");
     Serial.printf("Manual pairing code: %s\r\n", Matter.getManualPairingCode().c_str());
@@ -211,4 +221,5 @@ void loop() {
     }
   }
 }
+
 ```
