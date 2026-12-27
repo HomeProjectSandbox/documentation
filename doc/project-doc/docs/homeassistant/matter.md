@@ -36,3 +36,32 @@ Add Matter device -> (with phone, scan qr code)
 
 (Connect with 2.4Ghz network on the phone!!)
 ![added device](../../static/img/homeassistant_matter/added_device.png)
+
+## Connect to apple home
+
+Use homeassistant share device option -> then apple app can directly communicate with matter device..
+
+If the device uses thread -> then thread boarder router
+```
+#OpenThread Border Router
+  otbr:
+    image: ghcr.io/ownbee/hass-otbr-docker:0.3.0
+    container_name: otbr
+    restart: unless-stopped
+    network_mode: host
+    privileged: true
+    devices:
+      - /dev/ttyUSB0:/dev/ttyUSB0
+    environment:
+      - DEVICE=/dev/ttyUSB0
+      - BAUDRATE=460800
+      - FLOW_CONTROL=0        # disable hardware flow control
+      - OTBR_REST_LISTEN_PORT=8081
+      - BACKBONE_IF=wlan0      # change to your actual NIC (ip link to check)
+      - FIREWALL=1
+      - NAT64=1
+    volumes:
+      - ./otbr-data:/data
+      - /dev/net/tun:/dev/net/tun
+
+```
